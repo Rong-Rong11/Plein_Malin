@@ -12,7 +12,7 @@ Projet de développement web réalisé en binôme par Enzo Phung et Fatma-Zahra 
 
 ## Lancer le site en local
 
-Depuis la racine du dépôt, avec PHP installé :
+Depuis la racine du dépôt, avec PHP et l’extension SimpleXML installés :
 
 ```bash
 php -S 127.0.0.1:8080
@@ -66,7 +66,7 @@ Les principales constantes sont definies dans `includes/fonctions-config.php` :
 - `PM_API_CACHE_DURATION` : duree du cache API, 6 heures
 - `PM_TREND_FUELS` : carburants utilises pour les tendances annuelles
 
-## Technologies utilisees
+## Technologies utilisées
 
 - PHP
 - HTML / XHTML
@@ -76,7 +76,7 @@ Les principales constantes sont definies dans `includes/fonctions-config.php` :
 - CSV
 - Doxygen
 
-## Donnees utilisees
+## Données utilisées
 
 - Fichiers CSV locaux pour les regions, departements et villes
 - API officielle des prix des carburants
@@ -86,7 +86,7 @@ Les principales constantes sont definies dans `includes/fonctions-config.php` :
 - Fichiers CSV locaux pour les consultations et les visites
 - Cache local pour limiter les appels aux services externes
 
-## Fonctionnalites principales
+## Fonctionnalités principales
 
 - Recherche de stations par region, departement et ville
 - Recherche dans tout un departement
@@ -144,58 +144,12 @@ La generation LaTeX est desactivee avec :
 GENERATE_LATEX = NO
 ```
 
-## Validation XML
+## Vérifications et documentation
 
-Les fichiers du dossier `xml/` correspondent a des sorties HTML/XML generees pour la validation.
-
-Important : les fichiers PHP bruts ne doivent pas etre colles directement dans un validateur XML, car ils contiennent du code PHP comme `<?= ... ?>`. Il faut valider le code source genere par le navigateur apres execution par le serveur.
-
-Commande utile :
+Vérifier la syntaxe des fichiers PHP :
 
 ```bash
-xmllint --noout xml/*.xml
+find . -path './doc' -prune -o -name '*.php' -print0 | xargs -0 -n 1 php -l
 ```
 
-Pour verifier une page PHP, il faut d'abord la servir avec PHP, ouvrir la page dans le navigateur, puis utiliser le code source genere. Exemple avec le serveur local :
-
-```bash
-php -S 127.0.0.1:8080
-```
-
-Puis ouvrir `http://127.0.0.1:8080/index.php`, afficher le code source genere dans le navigateur, l'enregistrer dans `xml/index.xml`, puis lancer :
-
-```bash
-xmllint --noout xml/index.xml
-```
-
-## Commandes de verification
-
-Verifier la syntaxe PHP :
-
-```bash
-find . -path './doc' -prune -o -name '*.php' -print | while read fichier; do php -l "$fichier" || exit 1; done
-```
-
-Verifier les XML sauvegardes :
-
-```bash
-xmllint --noout xml/*.xml
-```
-
-Generer la documentation :
-
-```bash
-doxygen Doxyfile
-```
-
-Lancer un serveur PHP local :
-
-```bash
-php -S 127.0.0.1:8080
-```
-
-Puis ouvrir :
-
-```text
-http://127.0.0.1:8080/index.php
-```
+Pour valider la structure XHTML d’une page, lance le site, enregistre le code source rendu par le navigateur dans un fichier local, puis vérifie ce fichier avec `xmllint --noout page.xhtml`.
