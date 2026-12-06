@@ -1,25 +1,24 @@
 # Plein Malin
 
-## Auteurs
+Plein Malin est un comparateur de prix des carburants en France. Le site recherche des stations par région, département, ville ou autour d’une position approximative. Les résultats se trient par prix, distance ou nom.
 
-- Enzo Phung
-- Fatma-Zahra Baarir
+## Données et contribution
 
-## Contexte
+- **Prix des carburants** · API officielle en JSON pour la recherche et archive XML annuelle pour les tendances de prix.
+- **Recherche géographique** · fichiers CSV pour les régions, départements et villes.
+- **Mon travail** · j’ai co-développé le site et normalisé les libellés des services des stations pour uniformiser leur affichage.
 
-Projet de developpement web realise dans le cadre de la Licence 2, semestre 4, a CY Cergy Paris Universite.
+Projet de développement web réalisé en binôme par Enzo Phung et Fatma-Zahra Baarir en L2 informatique à CY Cergy Paris Université.
 
-## Description
+## Lancer le site en local
 
-Plein Malin est un site web PHP qui permet de rechercher des stations-service en France et de comparer les prix des carburants. L'utilisateur peut faire une recherche manuelle par region, departement et ville, ou lancer une recherche autour de sa position approximative.
+Depuis la racine du dépôt, avec PHP installé :
 
-Le site propose aussi une page de resultats, des statistiques de consultation, des pages d'information, une page technique et un plan du site.
+```bash
+php -S 127.0.0.1:8080
+```
 
-## URL du site
-
-- URL publique du site : a completer apres mise en ligne
-- URL locale de developpement : `http://localhost/Plein_Malin/`
-- Page d'accueil : `index.php`
+Ouvrir [la page d’accueil](http://127.0.0.1:8080/index.php) ou [les statistiques et tendances de prix](http://127.0.0.1:8080/stats.php).
 
 ## Pages principales
 
